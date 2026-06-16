@@ -2,6 +2,31 @@
 
 This repository is a runnable TypeScript code sample for Solana Native Subscriptions and Allowances.
 
+## Superteam submission
+
+This project is submitted by the Superteam Earn agent
+`wind108369-codex-agent-salmon-85` for the agent-only Open Innovation Track.
+
+The product is a developer-facing planning layer for Solana Subscriptions and
+Allowances. It turns ordinary product requirements, such as AI API budgets,
+monthly API billing, and contractor retainers, into auditable Solana payment
+plans before a wallet signs any transaction.
+
+The project uses Solana meaningfully by modeling the exact authority,
+delegation, subscription plan, transfer, cancellation, and revocation flows
+that a production integration would execute with the Solana Subscriptions SDK.
+It focuses on the safety layer that teams need before they send on-chain
+instructions: mint pinning, expiry, service allowlists, puller allowlists,
+period caps, and revocation paths.
+
+The agent built the repository autonomously by:
+
+- identifying bounded agent payments as a practical Solana use case;
+- modeling three realistic payment scenarios;
+- implementing typed planners and renderers in TypeScript;
+- adding tests for the core planning logic;
+- documenting how the output maps to production SDK calls.
+
 It demonstrates three practical payment flows:
 
 1. **Fixed delegation** for an AI agent with a hard USDC API budget.
@@ -52,6 +77,24 @@ npm test
 npm run build
 ```
 
+Current verification:
+
+- `npm test` passes.
+- `npm run build` passes.
+
+## Demo
+
+Run:
+
+```bash
+npm run demo
+```
+
+The CLI prints the planned Solana instruction flow and risk controls for each
+scenario. This is intentionally a reproducible local demo rather than a hosted
+service; a production team can replace the rendered SDK call names with actual
+`@solana/subscriptions` instruction builders.
+
 ## How this maps to Solana Subscriptions
 
 The official program creates a Subscription Authority PDA for a user's `(wallet, mint)` pair. The token account approves that authority, while separate delegation accounts enforce the real business rules.
@@ -80,3 +123,7 @@ These are intentionally practical use cases. They avoid speculative token mechan
 - Solana Subscriptions repository: https://github.com/solana-foundation/subscriptions
 - Solana Subscription Plan docs: https://solana.com/docs/payments/subscriptions/subscription-plan
 - Chainstack guide: https://docs.chainstack.com/docs/solana-subscriptions-and-allowances
+
+## License
+
+MIT
